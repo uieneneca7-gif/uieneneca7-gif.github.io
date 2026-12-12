@@ -293,13 +293,12 @@
                 display: none;
             }
 
-            /* Tudo em uma única página A4 */
+            /* Página A4. Sem altura fixa nem overflow escondido: o que não couber na 1ª
+               página passa para a 2ª, em vez de ser cortado sem aviso. */
             .folha {
                 width: 210mm;
-                height: 297mm;
-                min-height: 0;
+                min-height: 297mm;
                 margin: 0;
-                overflow: hidden;
                 box-shadow: none;
                 grid-template-columns: 250px 1fr;
             }
@@ -321,8 +320,10 @@
                 padding: 30px 34px;
             }
 
+            /* Espaçamentos compactos: tudo cabe em 1 página. Se algo crescer, vai para a 2ª. */
             .principal h2 {
                 margin: 10px 0 6px;
+                break-after: avoid; /* o título nunca fica sozinho no pé da página */
             }
 
             .item {
@@ -384,7 +385,6 @@
                 <li>SQL</li>
                 <li>PostgreSQL</li>
                 <li>Python (básico)</li>
-                <li>Cloud (básico)</li>
                 <li>CMD</li>
                 <li>PowerShell</li>
             </ul>
